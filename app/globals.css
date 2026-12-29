@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&display=swap");
+:root { --wall:#eef1f4; --ink:#14213d; --enamel:#1b4fbf; --signal:#ffc933; --danger:#a4221b; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--wall); color:var(--ink); font:1rem/1.5 system-ui, sans-serif; }
+main { max-width:34rem; margin:auto; padding:1.25rem; }
+h1, h2 { font-family:"Bricolage Grotesque", system-ui, sans-serif; line-height:1.15; }
+h1 { font-size:2.5rem; margin-bottom:0; }
+label { display:block; margin:.75rem 0; font-weight:600; }
+input, select { display:block; width:100%; font:inherit; padding:.7rem; margin-top:.25rem; border:2px solid var(--ink); background:#fff; color:var(--ink); }
+button, .call { display:block; width:100%; margin:.6rem 0; padding:.9rem; border:0; font:700 1.05rem system-ui; text-align:center; background:var(--enamel); color:#fff; cursor:pointer; }
+button:disabled { opacity:.5; }
+.quiet { background:transparent; color:var(--enamel); border:2px solid var(--enamel); }
+article { margin:1rem 0; padding:1rem; background:var(--enamel); color:#fff; border:4px double #fff; outline:4px solid var(--enamel); }
+.call { background:var(--signal); color:var(--ink); text-decoration:none; font-size:1.3rem; }
+dl div { display:flex; gap:1rem; } dt { width:3rem; text-transform:capitalize; } dd { margin:0; }
+.warn { border-left:6px solid var(--danger); background:#fff; color:var(--danger); padding:.6rem; font-weight:600; }
+li { margin-bottom:.8rem; } li em { display:block; }
+:focus-visible { outline:3px solid var(--signal); outline-offset:2px; }
