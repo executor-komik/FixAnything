@@ -12,16 +12,29 @@ export async function POST(req: Request) {
   const manual = String(form.get("category") || "");
   const note = String(form.get("note") || "").slice(0, 300);
   const postal = String(form.get("postal") || "").trim().slice(0, 12) || null;
-  const lat = form.get("lat") ? Number(form.get("lat")) : null;
-  const lng = form.get("lng") ? Number(form.get("lng")) : null;
+  const latValue = form.get("lat");
+  const lngValue = form.get("lng");
+  const hasCoordinates = latValue !== null || lngValue !== null;
+  const lat = typeof latValue === "string" && latValue.trim() ? Number(latValue) : null;
+  const lng = typeof lngValue === "string" && lngValue.trim() ? Number(lngValue) : null;
+  if (hasCoordinates && (lat === null || lng === null || !Number.isFinite(lat) || !Number.isFinite(lng) ||
+      lat < -90 || lat > 90 || lng < -180 || lng > 180))
+    return reply("invalid_location", {}, 400);
   if (lat === null && !postal) return reply("need_location", {}, 400);
 
   const supabase = db();
-  const match = async (category: string) => {
+  const matchAt = async (category: string, searchLat: number | null, searchLng: number | null, searchPostal: string | null) => {
     const { data, error } = await supabase.rpc("match_technicians",
-      { p_category: category, p_lat: lat, p_lng: lng, p_postal: postal });
+      { p_category: category, p_lat: searchLat, p_lng: searchLng, p_postal: searchPostal });
     if (error) throw error;
     return data ?? [];
+  };
+  const match = async (category: string) => {
+    const nearby = await matchAt(category, lat, lng, postal);
+    // Shops without stored coordinates cannot appear in a GPS radius query.
+    // If GPS finds nothing, retry an exact postal-code match when one was supplied.
+    if (nearby.length || lat === null || !postal) return nearby;
+    return matchAt(category, null, null, postal);
   };
 
   // Manual category: the no-AI path for outages and unsure results.
