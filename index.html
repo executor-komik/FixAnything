@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171812">
+  <meta name="description" content="Little fixes. Longer lives. Find a repair and give good things another life.">
+  <title>Fix Anything — Give it another go</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{--black:#171812;--ink:#f2f0dd;--lime:#d7ff38;--orange:#ff6848;--muted:#9b9b8d}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--black);color:var(--ink);font:15px/1.45 'Space Grotesk',sans-serif}
+    a{color:inherit}
+    .page{max-width:1600px;min-height:100vh;margin:0 auto;overflow:hidden}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,6vw,94px);border-bottom:1px solid #ffffff1c}
+    .wordmark{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font:700 9px/1.05 'DM Mono',monospace;letter-spacing:.1em}
+    .mark{width:34px;height:34px;display:grid;place-items:center;background:var(--lime);color:var(--black);font:900 15px 'Archivo Black',sans-serif;transform:rotate(-5deg)}
+    .nav-note,.nav-link{display:inline-flex;align-items:center;gap:9px;font:500 9px 'DM Mono',monospace;letter-spacing:.12em}
+    .nav-note{color:#c3c2ae}.nav-note i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px #d7ff38a8}
+    .nav-link{color:var(--lime);text-decoration:none}.nav-link span{font:17px 'Space Grotesk',sans-serif}
+    .hero{position:relative;min-height:562px;padding:75px clamp(22px,11vw,170px) 48px;background:var(--lime);color:var(--black)}
+    .kicker{display:flex;align-items:center;gap:9px;margin:0 0 20px;font:500 10px 'DM Mono',monospace;letter-spacing:.1em}.kicker span{color:#fa6042;font-size:18px}
+    h1{position:relative;z-index:1;width:max-content;margin:0;font:clamp(94px,14.2vw,202px)/.76 'Archivo Black',Impact,sans-serif;letter-spacing:-.095em}
+    .outline{color:transparent;-webkit-text-stroke:2px var(--black)}.go{display:inline-block;padding-left:.3em;color:var(--orange)}.period{color:var(--black)}
+    .hero-bottom{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:30px}
+    .hero-bottom p{margin:0;font-size:14px;font-weight:600;line-height:1.45}
+    .cta{min-width:268px;display:flex;align-items:center;gap:13px;padding:13px 15px;background:var(--black);color:var(--ink);text-decoration:none;box-shadow:7px 7px 0 var(--orange);transition:transform .18s,box-shadow .18s}
+    .cta:hover{transform:translate(3px,3px);box-shadow:4px 4px 0 var(--orange)}
+    .cta-icon{width:35px;height:35px;display:grid;place-items:center;background:var(--orange);color:var(--black);font-size:20px}
+    .cta-label{display:flex;flex:1;flex-direction:column;font:700 12px 'DM Mono',monospace;letter-spacing:.04em}.cta-label small{margin-top:3px;color:#aaa99c;font:400 9px 'Space Grotesk',sans-serif;letter-spacing:0}
+    .cta-arrow{color:var(--lime);font-size:21px}
+    .sticker{position:absolute;z-index:2;display:grid;place-items:center;text-align:center;font:9px/1.15 'DM Mono',monospace;font-weight:500;letter-spacing:.05em}
+    .sticker-one{top:90px;right:clamp(28px,12vw,190px);width:103px;height:103px;gap:0;border:1.5px solid var(--black);border-radius:50%;transform:rotate(11deg)}
+    .sticker-one span{color:var(--orange);font-size:25px}
+    .sticker-two{right:clamp(30px,12vw,175px);bottom:36px;width:84px;height:84px;gap:2px;border:1px solid var(--black);background:var(--orange);transform:rotate(-12deg)}
+    .sticker-two b{font-size:19px}
+    .gallery{padding:36px 0 28px}
+    .gallery-heading{display:flex;justify-content:space-between;padding:0 clamp(22px,6vw,94px) 14px;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:.1em}
+    .gallery-heading span:last-child{color:var(--lime)}.gallery-heading b{padding-left:7px;font-size:14px}
+    .belt{width:100%;overflow:hidden;padding:8px 0}
+    .belt-track{display:flex;width:max-content;animation:to-left 39s linear infinite;will-change:transform}
+    .belt.reverse .belt-track{animation-name:to-right;animation-duration:45s;animation-delay:-12s}
+    .belt.slow .belt-track{animation-duration:42s;animation-delay:-23s}
+    .belt-group{display:flex;flex:none;gap:14px;padding-right:14px}
+    .belt:hover .belt-track{animation-play-state:paused}
+    @keyframes to-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes to-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+    .tile{position:relative;width:248px;height:153px;flex:none;overflow:hidden;padding:11px 12px 10px;border:1px solid #ffffff24;background:#25261e;color:var(--ink)}
+    .tile-top,.tile-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;font:8px 'DM Mono',monospace;letter-spacing:.07em}
+    .tile-top{color:#a9aa9a}.tile-bottom{gap:7px;margin-top:0;font:500 9px 'Space Grotesk',sans-serif;letter-spacing:0}
+    .tile-bottom b{padding:4px 5px;background:var(--lime);color:var(--black);font:7px 'DM Mono',monospace;white-space:nowrap}
+    .art{position:absolute;inset:21px 22px 23px;display:grid;place-items:center}.art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 0 #00000024)}
+    .phone .art{inset:13px 30px 23px}.pack .art{inset:13px 34px 23px}.sneaker .art{inset:16px 35px 23px}.jacket .art{inset:11px 34px 23px}.chair .art{inset:9px 35px 23px}.radio .art{inset:17px 25px 23px}.bike .art{inset:20px 27px 23px}
+    .rear{position:absolute;top:47px;right:11px;display:grid;width:29px;height:29px;place-content:center;border:1px solid #ffffff6b;border-radius:50%;color:#b9baa9;font:6px/1.1 'DM Mono',monospace;text-align:center;transform:rotate(12deg)}
+    .caption{display:flex;justify-content:center;align-items:center;gap:11px;margin:17px 0 0;color:#a8a99a;font:9px 'DM Mono',monospace;letter-spacing:.1em;text-align:center}.caption span{color:var(--orange);font-size:15px}
+    .closing{position:relative;display:flex;flex-direction:column;align-items:center;padding:65px 20px 70px;background:#292a22;text-align:center}
+    .closing-star{position:absolute;top:48px;right:clamp(30px,14vw,210px);color:var(--orange);font-size:36px}
+    .closing>p{margin:0;color:var(--lime);font:9px 'DM Mono',monospace;letter-spacing:.15em}
+    h2{margin:16px 0 25px;font:clamp(40px,7vw,82px)/.9 'Archivo Black',Impact,sans-serif;letter-spacing:-.06em}h2 em{color:var(--lime);font-style:normal}
+    .closing-button{display:flex;align-items:center;gap:26px;padding:15px 18px;background:var(--orange);color:var(--black);box-shadow:6px 6px 0 var(--lime);font:700 11px 'DM Mono',monospace;letter-spacing:.06em;text-decoration:none;transition:transform .18s,box-shadow .18s}
+    .closing-button:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--lime)}.closing-button span{font:20px 'Space Grotesk',sans-serif}
+    .closing-note{margin-top:16px;color:#aaa99c;font-size:10px}
+    footer{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px clamp(22px,6vw,94px)}
+    footer>span,footer>a:last-child{color:#a4a597;font:8px 'DM Mono',monospace;letter-spacing:.06em;text-decoration:none}footer>a:last-child{color:var(--lime)}
+    :focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+    @media(max-width:700px){.nav{height:70px;padding:0 20px}.nav-note{display:none}.hero{min-height:510px;padding:72px 23px 36px}h1{font-size:clamp(82px,18vw,130px)}.sticker-one{top:29px;right:22px;width:72px;height:72px;font-size:7px}.sticker-one span{font-size:18px}.sticker-two{right:26px;bottom:105px;width:67px;height:67px;font-size:8px}.hero-bottom{align-items:flex-start;flex-direction:column;margin-top:28px}.cta{width:min(100%,340px)}.gallery-heading{gap:14px;font-size:7px}.tile{width:218px;height:144px}.closing{padding:57px 20px 60px}.closing-star{top:24px;right:24px}footer{flex-wrap:wrap}}
+    @media(max-width:390px){.nav-link{font-size:8px}h1{font-size:78px}.kicker{font-size:8px}.gallery-heading span:first-child{max-width:170px}footer>span{order:3;width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.belt{overflow-x:auto}.belt-track{animation:none!important;transform:none!important}}
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="phone-back" viewBox="0 0 180 140"><rect x="59" y="8" width="62" height="124" rx="14" fill="#e9e4ff" stroke="#211e29" stroke-width="3"/><rect x="66" y="16" width="28" height="30" rx="8" fill="#c5b8ff" stroke="#211e29" stroke-width="2"/><circle cx="75" cy="25" r="4" fill="#282333"/><circle cx="86" cy="25" r="4" fill="#282333"/><circle cx="75" cy="37" r="3" fill="#282333"/><path d="M67 65c15-13 31-13 46 0M67 73c15-13 31-13 46 0" stroke="#b0a1f5" stroke-width="2"/><circle cx="90" cy="101" r="7" fill="#d9d1ff"/><path d="m104 44 12 7-8 11-12-7z" fill="#ff6b4a"/></symbol>
+    <symbol id="pack-back" viewBox="0 0 180 140"><path d="M66 37v-9c0-10 7-16 24-16s24 6 24 16v9" fill="none" stroke="#211e29" stroke-width="4" stroke-linecap="round"/><path d="M51 47c0-12 12-19 39-19s39 7 39 19l8 69c1 9-6 14-15 14H58c-9 0-16-5-15-14z" fill="#ffc65b" stroke="#211e29" stroke-width="3"/><path d="M63 44c-13 15-17 42-14 72M117 44c13 15 17 42 14 72" fill="none" stroke="#211e29" stroke-width="7" stroke-linecap="round"/><path d="M60 78c13-7 47-7 60 0v29H60z" fill="#faad46" stroke="#211e29" stroke-width="3"/><path d="M90 79v28M83 91h14" stroke="#211e29" stroke-width="3"/><path d="m117 47 9 12" stroke="#f35f43" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="sneaker-back" viewBox="0 0 180 140"><path d="M60 21c8 8 18 12 30 12s22-4 30-12c12 5 17 20 17 41l5 46c1 15-11 24-52 24s-53-9-52-24l5-46c0-21 5-36 17-41z" fill="#ff8d73" stroke="#211e29" stroke-width="3"/><path d="M61 22c3 14 11 22 29 22s26-8 29-22" fill="#ffd7cb" stroke="#211e29" stroke-width="3"/><path d="M54 91c20 8 52 8 72 0l3 21c-20 9-58 9-78 0z" fill="#f5efdf" stroke="#211e29" stroke-width="3"/><path d="M63 57h54M61 67h58M59 77h62" stroke="#f5b1a1" stroke-width="3" stroke-linecap="round"/><path d="M70 49v-5M110 49v-5M49 112c21 8 61 8 82 0" fill="none" stroke="#211e29" stroke-width="2"/><path d="m82 37 8 7 8-7" fill="none" stroke="#ff6848" stroke-width="3"/></symbol>
+    <symbol id="jacket-back" viewBox="0 0 180 140"><path d="m61 27 19-12h20l19 12 24 28-17 15-12-12v65H66V58L54 70 37 55z" fill="#a9dfbd" stroke="#211e29" stroke-width="3" stroke-linejoin="round"/><path d="m80 15 10 15 10-15M63 34c12 8 42 8 54 0M90 30v93" fill="none" stroke="#211e29" stroke-width="2"/><path d="M78 40h24v19H78z" fill="#8bcaa5" stroke="#211e29" stroke-width="2"/><path d="M66 66c12 7 36 7 48 0M67 110c13 4 33 4 46 0" fill="none" stroke="#70b28b" stroke-width="2" stroke-dasharray="3 3"/><path d="m72 49 8 8M108 49l-8 8" stroke="#f35f43" stroke-width="4" stroke-linecap="round"/><path d="M82 48h16v10H82z" fill="#f1d96b" stroke="#211e29" stroke-width="1.5"/><path d="M87 53h6" stroke="#211e29" stroke-width="1.5"/></symbol>
+    <symbol id="chair-back" viewBox="0 0 180 140"><path d="M58 20c0-7 5-12 12-12h40c7 0 12 5 12 12v62H58z" fill="#f49cc0" stroke="#211e29" stroke-width="3"/><path d="M68 25h44v50H68z" fill="#f7b6d0" stroke="#211e29" stroke-width="2"/><path d="M50 78h80v18H50z" fill="#ffc65b" stroke="#211e29" stroke-width="3"/><path d="m57 96-8 36M123 96l8 36" stroke="#211e29" stroke-width="5" stroke-linecap="round"/><path d="m72 94-5 34M108 94l5 34" stroke="#725547" stroke-width="4" stroke-linecap="round"/><path d="M76 36h28M76 47h28M76 58h28" stroke="#de78a4" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="radio-back" viewBox="0 0 180 140"><rect x="31" y="34" width="118" height="78" rx="14" fill="#9fdae2" stroke="#211e29" stroke-width="3"/><path d="m57 34 10-17 42 17" fill="none" stroke="#211e29" stroke-width="3" stroke-linejoin="round"/><rect x="47" y="47" width="86" height="51" rx="5" fill="#d4f0e8" stroke="#211e29" stroke-width="2"/><path d="M57 57h66M57 65h66M57 73h66M57 81h66M57 89h66" stroke="#4b9196" stroke-width="3" stroke-linecap="round"/><rect x="73" y="101" width="34" height="7" rx="3" fill="#ffc65b" stroke="#211e29" stroke-width="1.5"/><circle cx="40" cy="43" r="2" fill="#211e29"/><circle cx="140" cy="43" r="2" fill="#211e29"/><circle cx="40" cy="103" r="2" fill="#211e29"/><circle cx="140" cy="103" r="2" fill="#211e29"/></symbol>
+    <symbol id="bike-back" viewBox="0 0 180 140"><path d="M90 16v105" stroke="#211e29" stroke-width="7" stroke-linecap="round"/><path d="M70 22h40M65 33h50" stroke="#82cbb1" stroke-width="5" stroke-linecap="round"/><path d="M61 42c16-8 42-8 58 0l12 63c1 10-9 19-41 19s-42-9-41-19z" fill="#82cbb1" stroke="#211e29" stroke-width="3"/><path d="M56 55c19-10 49-10 68 0M54 102c22 10 50 10 72 0" fill="none" stroke="#211e29" stroke-width="3"/><path d="M69 27h42" stroke="#ff6848" stroke-width="7" stroke-linecap="round"/><path d="M73 51v42M82 49v47M91 48v49M100 49v47M109 51v42" stroke="#d1f3e5" stroke-width="2"/><path d="m77 118-6 13M103 118l6 13" stroke="#211e29" stroke-width="3" stroke-linecap="round"/></symbol>
+  </svg>
+  <main class="page">
+    <header class="nav">
+      <a class="wordmark" href="#home" aria-label="Fix Anything home"><span class="mark">F!</span><span>FIX<br>ANYTHING</span></a>
+      <span class="nav-note"><i></i> THE REPAIR REVIVAL</span>
+      <a class="nav-link" href="https://fix-anything-git-main-kapwingdownloadss-5052.vercel.app/" target="_blank" rel="noopener noreferrer">OPEN THE APP <span>↗</span></a>
+    </header>
+    <section class="hero" id="home">
+      <div class="sticker sticker-one">DON'T<br>BIN IT<span>✳</span></div>
+      <p class="kicker"><span>✳</span> BROKEN ISN'T THE END OF THE STORY</p>
+      <h1>GIVE IT<br><span class="outline">ANOTHER</span><br><span class="go">GO<span class="period">.</span></span></h1>
+      <div class="hero-bottom"><p>Little fixes. Longer lives.<br>A whole lot less stuff in the bin.</p>
+        <a class="cta" href="https://fix-anything-git-main-kapwingdownloadss-5052.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="cta-icon">↗</span><span class="cta-label">FIX RIGHT NOW<small>Find a repair, right here</small></span><span class="cta-arrow">→</span></a>
+      </div>
+      <div class="sticker sticker-two"><span>REPAIR</span><b>♥</b><span>REPEAT</span></div>
+    </section>
+    <section class="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-heading"><span id="gallery-title">THINGS WITH MORE LIFE IN THEM</span><span>REAR-VIEW PARADE <b>↓</b></span></div>
+      <p class="sr-only">A moving gallery of repairable objects shown from the back: a phone, backpack, sneaker, jacket, chair, radio and bicycle.</p>
+      <div class="belt" aria-hidden="true"><div class="belt-track"><div class="belt-group">
+        <article class="tile phone"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>01</span></div><div class="art"><svg><use href="#phone-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The everyday phone</span><b>CRACKED BACK</b></div></article>
+        <article class="tile pack"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>02</span></div><div class="art"><svg><use href="#pack-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The overworked pack</span><b>SPLIT STRAP</b></div></article>
+        <article class="tile sneaker"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>03</span></div><div class="art"><svg><use href="#sneaker-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The loyal sneaker</span><b>WORN HEEL</b></div></article>
+        <article class="tile jacket"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>04</span></div><div class="art"><svg><use href="#jacket-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The good jacket</span><b>LOOSE SEAM</b></div></article>
+        <article class="tile chair"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>05</span></div><div class="art"><svg><use href="#chair-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The old favourite</span><b>WOBBLY LEG</b></div></article>
+        <article class="tile radio"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>06</span></div><div class="art"><svg><use href="#radio-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The little radio</span><b>NO SOUND</b></div></article>
+        <article class="tile bike"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>07</span></div><div class="art"><svg><use href="#bike-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The city bicycle</span><b>STICKY GEARS</b></div></article>
+      </div><div class="belt-group" aria-hidden="true">
+        <article class="tile phone"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>01</span></div><div class="art"><svg><use href="#phone-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The everyday phone</span><b>CRACKED BACK</b></div></article>
+        <article class="tile pack"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>02</span></div><div class="art"><svg><use href="#pack-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The overworked pack</span><b>SPLIT STRAP</b></div></article>
+        <article class="tile sneaker"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>03</span></div><div class="art"><svg><use href="#sneaker-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The loyal sneaker</span><b>WORN HEEL</b></div></article>
+        <article class="tile jacket"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>04</span></div><div class="art"><svg><use href="#jacket-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The good jacket</span><b>LOOSE SEAM</b></div></article>
+        <article class="tile chair"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>05</span></div><div class="art"><svg><use href="#chair-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The old favourite</span><b>WOBBLY LEG</b></div></article>
+        <article class="tile radio"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>06</span></div><div class="art"><svg><use href="#radio-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The little radio</span><b>NO SOUND</b></div></article>
+        <article class="tile bike"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>07</span></div><div class="art"><svg><use href="#bike-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The city bicycle</span><b>STICKY GEARS</b></div></article>
+      </div></div></div>
+      <div class="belt reverse" aria-hidden="true"><div class="belt-track"><div class="belt-group">
+        <article class="tile phone"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>01</span></div><div class="art"><svg><use href="#phone-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The everyday phone</span><b>CRACKED BACK</b></div></article>
+        <article class="tile pack"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>02</span></div><div class="art"><svg><use href="#pack-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The overworked pack</span><b>SPLIT STRAP</b></div></article>
+        <article class="tile sneaker"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>03</span></div><div class="art"><svg><use href="#sneaker-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The loyal sneaker</span><b>WORN HEEL</b></div></article>
+        <article class="tile jacket"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>04</span></div><div class="art"><svg><use href="#jacket-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The good jacket</span><b>LOOSE SEAM</b></div></article>
+        <article class="tile chair"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>05</span></div><div class="art"><svg><use href="#chair-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The old favourite</span><b>WOBBLY LEG</b></div></article>
+        <article class="tile radio"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>06</span></div><div class="art"><svg><use href="#radio-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The little radio</span><b>NO SOUND</b></div></article>
+        <article class="tile bike"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>07</span></div><div class="art"><svg><use href="#bike-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The city bicycle</span><b>STICKY GEARS</b></div></article>
+      </div><div class="belt-group" aria-hidden="true">
+        <article class="tile phone"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>01</span></div><div class="art"><svg><use href="#phone-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The everyday phone</span><b>CRACKED BACK</b></div></article>
+        <article class="tile pack"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>02</span></div><div class="art"><svg><use href="#pack-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The overworked pack</span><b>SPLIT STRAP</b></div></article>
+        <article class="tile sneaker"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>03</span></div><div class="art"><svg><use href="#sneaker-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The loyal sneaker</span><b>WORN HEEL</b></div></article>
+        <article class="tile jacket"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>04</span></div><div class="art"><svg><use href="#jacket-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The good jacket</span><b>LOOSE SEAM</b></div></article>
+        <article class="tile chair"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>05</span></div><div class="art"><svg><use href="#chair-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The old favourite</span><b>WOBBLY LEG</b></div></article>
+        <article class="tile radio"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>06</span></div><div class="art"><svg><use href="#radio-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The little radio</span><b>NO SOUND</b></div></article>
+        <article class="tile bike"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>07</span></div><div class="art"><svg><use href="#bike-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The city bicycle</span><b>STICKY GEARS</b></div></article>
+      </div></div></div>
+      <div class="belt slow" aria-hidden="true"><div class="belt-track"><div class="belt-group">
+        <article class="tile phone"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>01</span></div><div class="art"><svg><use href="#phone-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The everyday phone</span><b>CRACKED BACK</b></div></article>
+        <article class="tile pack"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>02</span></div><div class="art"><svg><use href="#pack-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The overworked pack</span><b>SPLIT STRAP</b></div></article>
+        <article class="tile sneaker"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>03</span></div><div class="art"><svg><use href="#sneaker-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The loyal sneaker</span><b>WORN HEEL</b></div></article>
+        <article class="tile jacket"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>04</span></div><div class="art"><svg><use href="#jacket-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The good jacket</span><b>LOOSE SEAM</b></div></article>
+        <article class="tile chair"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>05</span></div><div class="art"><svg><use href="#chair-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The old favourite</span><b>WOBBLY LEG</b></div></article>
+        <article class="tile radio"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>06</span></div><div class="art"><svg><use href="#radio-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The little radio</span><b>NO SOUND</b></div></article>
+        <article class="tile bike"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>07</span></div><div class="art"><svg><use href="#bike-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The city bicycle</span><b>STICKY GEARS</b></div></article>
+      </div><div class="belt-group" aria-hidden="true">
+        <article class="tile phone"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>01</span></div><div class="art"><svg><use href="#phone-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The everyday phone</span><b>CRACKED BACK</b></div></article>
+        <article class="tile pack"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>02</span></div><div class="art"><svg><use href="#pack-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The overworked pack</span><b>SPLIT STRAP</b></div></article>
+        <article class="tile sneaker"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>03</span></div><div class="art"><svg><use href="#sneaker-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The loyal sneaker</span><b>WORN HEEL</b></div></article>
+        <article class="tile jacket"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>04</span></div><div class="art"><svg><use href="#jacket-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The good jacket</span><b>LOOSE SEAM</b></div></article>
+        <article class="tile chair"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>05</span></div><div class="art"><svg><use href="#chair-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The old favourite</span><b>WOBBLY LEG</b></div></article>
+        <article class="tile radio"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>06</span></div><div class="art"><svg><use href="#radio-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The little radio</span><b>NO SOUND</b></div></article>
+        <article class="tile bike"><div class="tile-top"><span>REPAIRABLE OBJECT</span><span>07</span></div><div class="art"><svg><use href="#bike-back"></use></svg></div><span class="rear">BACK<br>VIEW</span><div class="tile-bottom"><span>The city bicycle</span><b>STICKY GEARS</b></div></article>
+      </div></div></div>
+      <p class="caption"><span>↑</span> NOT TRASH. JUST A LITTLE TLC AWAY. <span>↑</span></p>
+    </section>
+    <section class="closing"><span class="closing-star">✳</span><p>YOUR NEXT FIX IS ONE CLICK AWAY</p><h2>LET'S KEEP<br>GOOD THINGS <em>GOING.</em></h2>
+      <a class="closing-button" href="https://fix-anything-git-main-kapwingdownloadss-5052.vercel.app/" target="_blank" rel="noopener noreferrer">FIX RIGHT NOW <span>↗</span></a>
+      <span class="closing-note">Snap it. Find a fixer. Give it another life.</span>
+    </section>
+    <footer><a class="wordmark" href="#home"><span class="mark">F!</span><span>FIX<br>ANYTHING</span></a><span>GOOD THINGS DESERVE A SECOND ROUND.</span><a href="https://fix-anything-git-main-kapwingdownloadss-5052.vercel.app/" target="_blank" rel="noopener noreferrer">GO FIX SOMETHING ↗</a></footer>
+  </main>
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+</body>
+</html>
